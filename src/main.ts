@@ -1,0 +1,15 @@
+import '@visuallyjs/browser-ui/css/visuallyjs.css';
+import './logic-gates.css';
+import './layout.css';
+import { createDiagram, attachDiagramPalette, ControlsComponent, SvgExportComponent } from '@visuallyjs/browser-ui';
+import options from './diagram-options';
+import { attachInspector } from './inspector';
+const root = document.querySelector<HTMLElement>('#app')!;
+root.className = 'diagram-app';
+root.innerHTML = '<aside class="palette-pane"><div id="palette"></div></aside><section class="canvas-pane"><div id="canvas"></div><div id="controls"></div><div id="exports"></div></section><aside id="inspector"></aside>';
+const diagram = createDiagram(document.querySelector<HTMLElement>('#canvas')!, options as any, {});
+attachDiagramPalette(diagram, document.querySelector<HTMLElement>('#palette')!, { showLabels: true, iconSize: { width: 120, height: 120 }, allowDropOnEdge: true, autoEdgeConnect: { enabled: true, connectMode: 'eager' } } as any);
+new ControlsComponent(document.querySelector<HTMLElement>('#controls')!, diagram.$ui);
+new SvgExportComponent(document.querySelector<HTMLElement>('#exports')!, diagram.$ui);
+attachInspector(diagram, document.querySelector<HTMLElement>('#inspector')!, (options as any).edges?.propertyMappings ?? [], undefined);
+diagram.load({ url: '/dataset.json' });
